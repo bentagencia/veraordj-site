@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# veraordj.com
 
-## Getting Started
+Site oficial da RdJ. Next.js 15 (App Router) + GSAP ScrollTrigger + Lenis, exportado como site estático.
 
-First, run the development server:
+## Rodar local
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # gera /out (site estático)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Estrutura
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Caminho | O que é |
+| --- | --- |
+| `src/content/site.ts` | Links (Zig, Instagram, WhatsApp), menu, datas da temporada, frentes e produtos. Quase toda atualização de conteúdo acontece aqui. |
+| `src/app/*/page.tsx` | Páginas: Home, Nós, Loja RdJ, Wellness, Passaportes & Tickets, Partners, Contato |
+| `src/components/home/` | Seções da Home (hero cinematográfico, manifesto, frentes, temporada, filme, loja, partners, comunidade) |
+| `src/components/brand/Marks.tsx` | Marca redonda RDJ e grafismo do sol em SVG |
+| `src/app/globals.css` | Design tokens da paleta Vallx e todo o estilo |
+| `public/media/` | Fotos e teaser otimizados para web |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Deploy (Vercel + domínio no Squarespace)
 
-## Learn More
+1. Importar este repositório na Vercel (conta da BENT). Framework: Next.js. Sem variáveis de ambiente por enquanto.
+2. Em Vercel > Settings > Domains, adicionar `veraordj.com` e `www.veraordj.com`.
+3. No Squarespace > Domínios > `veraordj.com` > DNS, criar:
+   - `A` · host `@` · valor `76.76.21.21`
+   - `CNAME` · host `www` · valor `cname.vercel-dns.com`
+   - Remover os registros padrão do Squarespace que apontam `@` e `www` para o site deles.
+   - Manter os registros `MX`/`TXT` do Google Workspace (e-mail continua funcionando).
+4. Cada push na `main` publica automaticamente.
 
-To learn more about Next.js, take a look at the following resources:
+## Pendências de conteúdo (TODO no código)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Link oficial do evento na Zig Tickets, @ do Instagram e TikTok, número do WhatsApp comercial
+- Banco de fotos da captação própria (2022 em diante) para substituir os recortes do teaser
+- SVG original da marca redonda RDJ e do grafismo do sol (Vallx). Os atuais foram vetorizados das peças
+- Arquivo licenciado da Quadrat Grotesk e da Hardcover Var (hoje: Krona One e Newsreader como substitutas)
+- Produtos reais da Loja (nome, preço, fotos, checkout)
+- Logos e cases de partners
+- Integração dos formulários (newsletter e contato) com o CRM
