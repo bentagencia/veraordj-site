@@ -21,16 +21,18 @@ npm run build    # gera /out (site estático)
 | `src/app/globals.css` | Design tokens da paleta Vallx e todo o estilo |
 | `public/media/` | Fotos e teaser otimizados para web |
 
-## Deploy (Vercel + domínio no Squarespace)
+## Deploy (GitHub Pages + domínio no Squarespace)
 
-1. Importar este repositório na Vercel (conta da BENT). Framework: Next.js. Sem variáveis de ambiente por enquanto.
-2. Em Vercel > Settings > Domains, adicionar `veraordj.com` e `www.veraordj.com`.
-3. No Squarespace > Domínios > `veraordj.com` > DNS, criar:
-   - `A` · host `@` · valor `76.76.21.21`
-   - `CNAME` · host `www` · valor `cname.vercel-dns.com`
-   - Remover os registros padrão do Squarespace que apontam `@` e `www` para o site deles.
-   - Manter os registros `MX`/`TXT` do Google Workspace (e-mail continua funcionando).
-4. Cada push na `main` publica automaticamente.
+Mesmo modelo do djcereja.com. Cada push na `main` roda `.github/workflows/deploy.yml`, gera o site estático e publica no GitHub Pages.
+
+1. No repositório: Settings > Pages > Source: **GitHub Actions**.
+2. Em Settings > Pages > Custom domain: `veraordj.com` e marcar **Enforce HTTPS** quando liberar.
+3. No Squarespace > Domínios > `veraordj.com` > DNS:
+   - 4 registros `A` no host `@`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+   - `CNAME` no host `www` apontando para `bentagencia.github.io`
+   - Remover os registros padrão do Squarespace em `@` e `www`. Manter `MX`/`TXT` do Google Workspace.
+
+GitHub Pages em repositório privado exige o plano GitHub Pro na conta. Com o plano gratuito, o repositório precisa ser público.
 
 ## Pendências de conteúdo (TODO no código)
 
