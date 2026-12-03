@@ -5,20 +5,22 @@ export const LINKS = {
   zig: "https://zig.tickets/evento/rdj?cupom=RDJ",
   instagram: "https://www.instagram.com/verao.rdj/",
   tiktok: "https://www.tiktok.com/@veraordj",
-  // TODO(Marco): número do WhatsApp comercial no formato https://wa.me/55DDDNUMERO
-  whatsapp: "",
+  whatsapp: "https://wa.me/5521923686458",
+  telefone: "+55 21 92368-6458",
   bent: "https://www.instagram.com/",
   email: "contato@veraordj.com",
 };
 
 // Endereço do Apps Script publicado na planilha "Formulário Site RDJ Oficial 2027".
 // Passo a passo em apps-script/README.md. Vazio = formulário só confirma na tela.
-export const FORM_ENDPOINT = process.env.NEXT_PUBLIC_FORM_ENDPOINT ?? "";
+export const FORM_ENDPOINT =
+  process.env.NEXT_PUBLIC_FORM_ENDPOINT ||
+  "https://script.google.com/macros/s/AKfycbwberkBql7WvyBA_Aby8DN7Yj7F-2SJM9jU0lhzEZ1i5VRoWhXCSPH0dROyTCFRwuCo5A/exec";
 
 // Fotos aprovadas (Esquenta RdJ, G2 Films) para a tira rolante da Home
 export const FOTOS = [
   { src: "/media/fotos/esquenta-funcional.webp", alt: "Aula de funcional no Esquenta RdJ" },
-  { src: "/media/fotos/esquenta-brinde.webp", alt: "Brinde no bar do Esquenta RdJ" },
+  { src: "/media/fotos/esquenta-buffet.webp", alt: "Café da manhã do Esquenta RdJ" },
   { src: "/media/fotos/esquenta-yoga-pet.webp", alt: "Yoga com pet para adoção" },
   { src: "/media/fotos/esquenta-cold-brew.webp", alt: "Brinde de cold brew ao sol" },
   { src: "/media/fotos/esquenta-cafe.webp", alt: "Café da manhã com frutas" },
@@ -28,11 +30,11 @@ export const FOTOS = [
 ];
 
 export const NAV = [
-  { label: "Nós", href: "/nos/" },
-  { label: "Loja RdJ", href: "/loja/" },
-  { label: "Wellness", href: "/wellness/" },
-  { label: "Partners", href: "/partners/" },
-  { label: "Contato", href: "/contato/" },
+  { label: "Nós", href: "/nos" },
+  { label: "Loja RdJ", href: "/lojardj" },
+  { label: "Wellness", href: "/wellness" },
+  { label: "Partners", href: "/partners" },
+  { label: "Contato", href: "/contato" },
 ];
 
 export const TEMPORADA = {
@@ -63,28 +65,28 @@ export const FRENTES = [
   {
     n: "01",
     nome: "Temporada",
-    href: "/passaportes/",
+    href: "https://zig.tickets/evento/rdj?cupom=RDJ",
     texto:
       "Esquenta & Verão RdJ ao longo do ano de 2027.",
   },
   {
     n: "02",
     nome: "Loja",
-    href: "/loja/",
+    href: "/lojardj",
     texto:
       "Camisas, bonés, cangas e bolsas. Peças pensadas para a areia, esportes e noite.",
   },
   {
     n: "03",
     nome: "Wellness",
-    href: "/wellness/",
+    href: "/wellness",
     texto:
       "Yoga com pets para adoção, treino funcional, aula de desenho, espaço recovery e café da manhã completo.",
   },
   {
     n: "04",
     nome: "Partners",
-    href: "/partners/",
+    href: "/partners",
     texto:
       "Marcas que querem estar onde o verão carioca acontece, com ativações desenhadas dentro da experiência.",
   },

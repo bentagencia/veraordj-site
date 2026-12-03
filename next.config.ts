@@ -4,7 +4,7 @@ import type { NextConfig } from "next";
 // Quando a Loja entrar com checkout/API, removemos "output: export" e seguimos na Vercel.
 const nextConfig: NextConfig = {
   output: "export",
-  trailingSlash: true,
+  trailingSlash: false,
   images: { unoptimized: true },
 };
 

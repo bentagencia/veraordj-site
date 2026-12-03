@@ -2,7 +2,7 @@ import Link from "next/link";
 import RevealText from "../RevealText";
 import Reveal from "../Reveal";
 import Parallax from "../Parallax";
-import Marquee from "../Marquee";
+import Arrow from "../Arrow";
 import NewsletterForm from "../NewsletterForm";
 import PhotoStrip from "../PhotoStrip";
 import { SolMark, RdjMark } from "../brand/Marks";
@@ -29,7 +29,7 @@ export function Manifesto() {
               Depois que a luz do sol aparece, o ritmo muda, mas a vontade de estar junto não. A RdJ celebra tudo isso:
               novas histórias e a energia de uma cidade que sabe aproveitar cada momento.
             </p>
-            <Link href="/nos/" className="link-arrow">
+            <Link href="/nos" className="link-arrow">
               Nossa história
             </Link>
           </Reveal>
@@ -46,8 +46,8 @@ export function Encontros() {
         <RevealText
           as="h2"
           className="display-serif encontros__title"
-          text="Muito além de uma estação."
-          italic={[4]}
+          text="Nosso lifestyle."
+          italic={[1]}
         />
       </div>
       <PhotoStrip />
@@ -85,13 +85,17 @@ export function Frentes() {
         <ol className="frentes__list">
           {FRENTES.map((f) => (
             <li key={f.n} className="frente">
-              <Link href={f.href} className="frente__link">
+              <Link
+                href={f.href}
+                className="frente__link"
+                {...(f.href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}
+              >
                 <div className="frente__meta">
                   <span className="frente__n">{f.n}</span>
                   <p>{f.texto}</p>
                 </div>
                 <span className="frente__word">{f.nome}</span>
-                <span className="frente__go" aria-hidden="true">↗</span>
+                <Arrow className="frente__go" />
               </Link>
             </li>
           ))}
@@ -103,6 +107,10 @@ export function Frentes() {
 
 export function Temporada() {
   const [esquenta, verao] = TEMPORADA.eventos;
+  const artes = [
+    { ev: esquenta, src: "/media/arte-esquenta.webp", alt: "Arte Esquenta RdJ, 09 de janeiro, sábado", info: "Wellness • Café da manhã • Open bar" },
+    { ev: verao, src: "/media/arte-verao.webp", alt: "Arte Verão RdJ, 16 de janeiro", info: "12h de open bar premium • 16h às 04h" },
+  ];
   return (
     <section className="temporada section" id="temporada">
       <div className="wrap">
@@ -111,31 +119,26 @@ export function Temporada() {
             <SolMark className="eyebrow__sol" />
             Temporada {TEMPORADA.ano}
           </p>
-          <RevealText as="h2" className="display-serif" text="Dois encontros, uma única temporada." italic={[1]} />
+          <RevealText as="h2" className="display-serif" text="Dois encontros." italic={[1]} />
         </div>
 
         <div className="temporada__cards">
-          <Reveal className="evento evento--verde">
-            <div className="evento__top">
-              <span className="evento__date">{esquenta.data}</span>
-              <span className="evento__when">{esquenta.horario}</span>
-            </div>
-            <h3 className="evento__name">{esquenta.nome}</h3>
-            <p className="evento__call">{esquenta.chamada}</p>
-            <p className="evento__list">{esquenta.itens.join(" • ")}</p>
-            <SolMark className="evento__sol" />
-          </Reveal>
-
-          <Reveal className="evento evento--laranja" delay={0.1}>
-            <div className="evento__top">
-              <span className="evento__date">{verao.data}</span>
-              <span className="evento__when">{verao.horario}</span>
-            </div>
-            <h3 className="evento__name">{verao.nome}</h3>
-            <p className="evento__call">{verao.chamada}</p>
-            <p className="evento__list">Pôr do sol e momentos memoráveis.</p>
-            <SolMark className="evento__sol" />
-          </Reveal>
+          {artes.map((a, i) => (
+            <Reveal key={a.ev.slug} delay={i * 0.1}>
+              <a href={LINKS.zig} target="_blank" rel="noopener" className="arte">
+                <span className="arte__frame">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={a.src} alt={a.alt} loading="lazy" />
+                </span>
+                <span className="arte__info">
+                  <span>{a.info}</span>
+                  <span className="arte__cta">
+                    Ingressos <Arrow className="arte__arrow" />
+                  </span>
+                </span>
+              </a>
+            </Reveal>
+          ))}
         </div>
 
         <Reveal className="passaporte">
@@ -187,11 +190,11 @@ export function LojaPreview() {
             <SolMark className="eyebrow__sol" />
             Loja RdJ
           </p>
-          <RevealText as="h2" className="display-serif" text="O verão fora da festa." italic={[2, 3, 4]} />
+          <RevealText as="h2" className="display-serif" text="O estilo de viver no verão." italic={[4, 5]} />
         </div>
         <Reveal className="loja-prev__aside">
           <p className="body-l">Camisas, bonés, cangas e bolsas. Peças pensadas para a areia, esportes e noite.</p>
-          <Link href="/loja/" className="link-arrow">
+          <Link href="/lojardj" className="link-arrow">
             Ver a loja
           </Link>
         </Reveal>
@@ -219,20 +222,18 @@ export function Filme() {
     <section className="filme section" data-theme="dark">
       <div className="wrap filme__grid">
         <Reveal className="filme__side">
-          <p className="eyebrow">
-            <SolMark className="eyebrow__sol" />
-            Filme da temporada
-          </p>
           <p className="display-serif filme__quote">
             Nossa <em>(nova)</em> história de verão começou.
           </p>
         </Reveal>
         <Reveal className="filme__frame">
-          <video src="/media/teaser.mp4" poster="/media/teaser-poster.jpg" autoPlay muted loop playsInline preload="metadata" />
+          <video src="/media/aftermovie.mp4" poster="/media/aftermovie-poster.jpg" autoPlay muted loop playsInline preload="metadata" />
         </Reveal>
         <Reveal className="filme__side filme__side--r" delay={0.1}>
-          <p className="body-l">Do Esquenta ao Verão RdJ, cada registro carrega um pouco da energia.</p>
-          <p className="filme__credit">Captado na Praia de São Conrado com os embaixadores da temporada.</p>
+          <p className="filme__local">
+            <Arrow className="filme__arrow" />
+            São Conrado, Lagoa & Leblon · Rio de Janeiro
+          </p>
         </Reveal>
       </div>
     </section>
@@ -248,16 +249,22 @@ export function PartnersPreview() {
             <SolMark className="eyebrow__sol" />
             Partners
           </p>
-          <RevealText as="h2" className="display-serif" text="Sua marca dentro do verão carioca." italic={[3, 4, 5]} />
+          <RevealText
+            as="h2"
+            className="display-serif partners-prev__title"
+            text="Marcas que fazem parte da RDJ e vivem o nosso lifestyle."
+            italic={[7, 8]}
+          />
           <Reveal>
+            <p className="body-l mt">Experiências e conexões que aproximam marcas das pessoas e da essência do verão carioca.</p>
             <ul className="checklist">
-              <li>Ativação na manhã wellness do Esquenta RdJ</li>
-              <li>Presença nas 12h de open bar premium do Verão RdJ</li>
-              <li>Conteúdo com a captação própria da marca</li>
-              <li>Produtos e kits co-branded</li>
+              <li>Ativações personalizadas.</li>
+              <li>Presença no Esquenta RDJ e no Verão RDJ.</li>
+              <li>Conteúdo e comunicação nos canais RDJ.</li>
+              <li>Relacionamento com um público qualificado.</li>
             </ul>
             <div className="btn-row">
-              <Link href="/partners/" className="btn btn--grena">Quero ser partner</Link>
+              <Link href="/partners" className="btn btn--grena">Quero ser partner</Link>
               <span className="powered">Powered by <strong>BENT Agência</strong></span>
             </div>
           </Reveal>
@@ -272,13 +279,12 @@ export function PartnersPreview() {
 
 export function Comunidade() {
   const caminhos = [
-    { t: "Ser embaixador", d: "Para quem vive o Rio do jeito RdJ e quer representar a marca.", q: "embaixador" },
+    { t: "Seja embaixador(a)", d: "Para quem vive o nosso lifestyle e quer representar a marca.", q: "embaixador" },
     { t: "Comemorar com a RdJ", d: "Aniversários e grupos com condição especial na temporada.", q: "aniversario" },
-    { t: "Levar a RdJ ao seu evento", d: "A experiência RdJ desenhada para o seu público e o seu espaço.", q: "evento" },
+    { t: "Leve a RDJ para o seu evento", d: "A experiência RdJ desenhada para o seu público e o seu espaço.", q: "evento" },
   ];
   return (
     <section className="comunidade section">
-      <Marquee items={["Comunidade", "Embaixadores", "Aniversários", "Experiência RdJ", "Autênticos cariocas"]} />
       <div className="wrap comunidade__head">
         <p className="eyebrow">
           <SolMark className="eyebrow__sol" />
@@ -288,11 +294,11 @@ export function Comunidade() {
       <div className="wrap comunidade__grid">
         {caminhos.map((c, i) => (
           <Reveal key={c.q} delay={i * 0.08}>
-            <Link href={`/contato/?assunto=${c.q}`} className="caminho">
+            <Link href={`/contato?assunto=${c.q}`} className="caminho">
               <span className="caminho__n">0{i + 1}</span>
               <span className="caminho__t">{c.t}</span>
               <span className="caminho__d">{c.d}</span>
-              <span className="caminho__go" aria-hidden="true">↗</span>
+              <Arrow className="caminho__go" />
             </Link>
           </Reveal>
         ))}

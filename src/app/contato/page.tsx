@@ -22,7 +22,7 @@ export default function ContatoPage() {
             <p className="eyebrow">Atendimento direto</p>
             <ul>
               <li><a href={`mailto:${LINKS.email}`}>{LINKS.email}</a></li>
-              {LINKS.whatsapp && <li><a href={LINKS.whatsapp} target="_blank" rel="noopener">WhatsApp</a></li>}
+              <li><a href={LINKS.whatsapp} target="_blank" rel="noopener">WhatsApp {LINKS.telefone}</a></li>
               <li><a href={LINKS.instagram} target="_blank" rel="noopener">Instagram</a></li>
             </ul>
           </aside>

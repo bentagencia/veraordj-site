@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { NAV, LINKS } from "@/content/site";
-import { RdjMark, SolMark } from "./brand/Marks";
+import { RdjMark } from "./brand/Marks";
 
 export default function Footer() {
   return (
@@ -8,11 +8,6 @@ export default function Footer() {
       <div className="footer__top">
         <div className="footer__brand">
           <RdjMark className="footer__mark" title="RdJ" />
-          <p className="footer__claim">
-            Uma marca carioca de encontros.
-            <br />
-            <em>Do sol em diante.</em>
-          </p>
         </div>
 
         <div className="footer__cols">
@@ -31,8 +26,13 @@ export default function Footer() {
             <ul>
               <li><a href={LINKS.instagram} target="_blank" rel="noopener">Instagram</a></li>
               <li><a href={LINKS.tiktok} target="_blank" rel="noopener">TikTok</a></li>
-              {LINKS.whatsapp && <li><a href={LINKS.whatsapp} target="_blank" rel="noopener">WhatsApp</a></li>}
+            </ul>
+          </div>
+          <div>
+            <p className="eyebrow">Contato</p>
+            <ul>
               <li><a href={`mailto:${LINKS.email}`}>{LINKS.email}</a></li>
+              <li><a href={LINKS.whatsapp} target="_blank" rel="noopener">{LINKS.telefone}</a></li>
             </ul>
           </div>
           <div>
@@ -47,9 +47,7 @@ export default function Footer() {
       </div>
 
       <div className="footer__giant" aria-hidden="true">
-        <span>Do sol</span>
-        <SolMark className="footer__sol" />
-        <span>em diante</span>
+        <span>Do sol em diante</span>
       </div>
 
       <div className="footer__bottom">

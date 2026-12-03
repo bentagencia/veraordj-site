@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { LINKS } from "@/content/site";
 import PageHero from "@/components/PageHero";
 import RevealText from "@/components/RevealText";
 import Reveal from "@/components/Reveal";
@@ -78,7 +78,7 @@ export default function NosPage() {
                 <li>Sofisticada</li>
                 <li>Elegante</li>
               </ul>
-              <Link href="/passaportes/" className="link-arrow mt">Viver a temporada 2027</Link>
+              <a href={LINKS.zig} target="_blank" rel="noopener" className="link-arrow mt">Viver a temporada 2027</a>
             </Reveal>
           </div>
         </div>

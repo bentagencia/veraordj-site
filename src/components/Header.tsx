@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { NAV } from "@/content/site";
+import { NAV, LINKS } from "@/content/site";
 import { RdjMark } from "./brand/Marks";
 
 // O header lê a seção que está atrás dele: sobre seções marcadas com data-theme="dark"
@@ -70,9 +70,9 @@ export default function Header() {
         </nav>
 
         <div className="header__actions">
-          <Link href="/passaportes/" className="btn btn--sun btn--sm header__cta">
+          <a href={LINKS.zig} target="_blank" rel="noopener" className="btn btn--sun btn--sm header__cta">
             Passaportes & Tickets
-          </Link>
+          </a>
           <button
             className={`header__burger ${open ? "is-open" : ""}`}
             aria-label={open ? "Fechar menu" : "Abrir menu"}
@@ -96,9 +96,9 @@ export default function Header() {
         </nav>
         <div className="menu__foot">
           <p className="menu__sign">Do sol em diante.</p>
-          <Link href="/passaportes/" className="btn btn--sun" tabIndex={open ? 0 : -1}>
+          <a href={LINKS.zig} target="_blank" rel="noopener" className="btn btn--sun" tabIndex={open ? 0 : -1}>
             Passaportes & Tickets
-          </Link>
+          </a>
         </div>
       </div>
     </>
