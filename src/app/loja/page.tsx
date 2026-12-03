@@ -14,7 +14,7 @@ export default function LojaPage() {
         eyebrow="Loja RdJ"
         title="O verão"
         italic="fora da festa."
-        intro="Camisas, cangas, bonés, bolsas e garrafas com a assinatura RdJ. Peças para a areia, para a cidade e para o próximo encontro."
+        intro="Camisas, bonés, cangas e bolsas com a assinatura RdJ. Peças pensadas para a areia, esportes e noite."
         tone="laranja"
       />
       <section className="section">
@@ -43,7 +43,7 @@ export default function LojaPage() {
         <div className="wrap center-col">
           <h2 className="display-serif">Seja o primeiro a saber do <em>drop.</em></h2>
           <p className="body-l">Avisamos por e-mail ou WhatsApp quando as peças entrarem no ar.</p>
-          <NewsletterForm />
+          <NewsletterForm origem="Newsletter Loja" />
         </div>
       </section>
     </>

@@ -31,7 +31,7 @@ export default function Footer() {
             <ul>
               <li><a href={LINKS.instagram} target="_blank" rel="noopener">Instagram</a></li>
               <li><a href={LINKS.tiktok} target="_blank" rel="noopener">TikTok</a></li>
-              <li><a href={LINKS.whatsapp} target="_blank" rel="noopener">WhatsApp</a></li>
+              {LINKS.whatsapp && <li><a href={LINKS.whatsapp} target="_blank" rel="noopener">WhatsApp</a></li>}
               <li><a href={`mailto:${LINKS.email}`}>{LINKS.email}</a></li>
             </ul>
           </div>

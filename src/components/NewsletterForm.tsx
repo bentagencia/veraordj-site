@@ -1,25 +1,46 @@
 "use client";
 
 import { useState } from "react";
+import { formToLead, sendLead } from "@/lib/submit";
 
-// TODO(integração): enviar para a base (RD Station, HubSpot ou planilha via webhook).
-// Por enquanto valida e confirma no front.
-export default function NewsletterForm() {
-  const [sent, setSent] = useState(false);
-  if (sent) {
-    return <p className="news__ok">Pronto. Você vai saber de tudo primeiro. 🧡</p>;
+// Lista de relacionamento da Home e da Loja: nome + e-mail + WhatsApp.
+export default function NewsletterForm({ origem = "Newsletter" }: { origem?: string }) {
+  const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
+
+  if (state === "sent") {
+    return <p className="news__ok">Pronto. Você está na lista do universo RdJ. 🧡</p>;
   }
+
   return (
     <form
       className="news"
-      onSubmit={(e) => {
+      onSubmit={async (e) => {
         e.preventDefault();
-        setSent(true);
+        setState("sending");
+        try {
+          await sendLead(origem, formToLead(e.currentTarget));
+          setState("sent");
+        } catch {
+          setState("error");
+        }
       }}
     >
-      <label className="sr-only" htmlFor="news-contato">E-mail ou WhatsApp</label>
-      <input id="news-contato" name="contato" required placeholder="E-mail ou WhatsApp" autoComplete="email" />
-      <button type="submit" className="btn btn--sun">Quero receber</button>
+      <label className="news__field">
+        <span className="sr-only">Nome</span>
+        <input name="nome" required placeholder="Nome" autoComplete="name" />
+      </label>
+      <label className="news__field">
+        <span className="sr-only">E-mail</span>
+        <input name="email" type="email" required placeholder="E-mail" autoComplete="email" />
+      </label>
+      <label className="news__field">
+        <span className="sr-only">WhatsApp</span>
+        <input name="whatsapp" type="tel" required placeholder="WhatsApp" autoComplete="tel" inputMode="tel" />
+      </label>
+      <button type="submit" className="btn btn--sun" disabled={state === "sending"}>
+        {state === "sending" ? "Enviando" : "Quero receber"}
+      </button>
+      {state === "error" && <p className="news__err">Não conseguimos enviar agora. Tente de novo em instantes.</p>}
     </form>
   );
 }

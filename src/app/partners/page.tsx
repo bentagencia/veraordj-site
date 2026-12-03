@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { Suspense } from "react";
+import ContactForm from "@/components/ContactForm";
 import PageHero from "@/components/PageHero";
 import RevealText from "@/components/RevealText";
 import Reveal from "@/components/Reveal";
@@ -77,11 +78,16 @@ export default function PartnersPage() {
         </div>
       </section>
 
-      <section className="section section--laranja" data-theme="dark">
-        <div className="wrap center-col">
-          <p className="eyebrow">Powered by BENT Agência</p>
-          <h2 className="display-serif">Vamos desenhar a <em>sua temporada?</em></h2>
-          <Link href="/contato/?assunto=partner" className="btn btn--cream">Falar com o comercial</Link>
+      <section className="section section--sand" id="proposta">
+        <div className="wrap contato__grid">
+          <div>
+            <p className="eyebrow"><SolMark className="eyebrow__sol" />Powered by BENT Agência</p>
+            <h2 className="display-serif">Vamos desenhar a <em>sua temporada?</em></h2>
+            <p className="body-l mt">Conte sobre a sua marca. O comercial retorna em até dois dias úteis com formatos e valores.</p>
+          </div>
+          <Suspense fallback={null}>
+            <ContactForm fixo="partner" />
+          </Suspense>
         </div>
       </section>
     </>

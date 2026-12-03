@@ -6,7 +6,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Loader from "@/components/Loader";
 
-// Serifa principal do sistema (substituta oficial da Hardcover Var)
+// Serifa principal (substituta oficial da Hardcover Var, que é Adobe Fonts e entra via kit web)
 const serif = localFont({
   src: [
     { path: "../fonts/newsreader-latin-opsz-normal.woff2", style: "normal", weight: "200 800" },
@@ -16,10 +16,10 @@ const serif = localFont({
   display: "swap",
 });
 
-// Display larga (substituta provisória da Quadrat Grotesk até recebermos o arquivo licenciado)
+// Display oficial do sistema (Quadrat Grotesk Bold, arquivo da Vallx)
 const display = localFont({
-  src: "../fonts/krona-one-latin-400-normal.woff2",
-  weight: "400",
+  src: "../fonts/quadrat-grotesk-bold.woff2",
+  weight: "700",
   variable: "--font-display",
   display: "swap",
 });

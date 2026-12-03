@@ -62,7 +62,7 @@ export default function NosPage() {
       <section className="section">
         <div className="wrap split split--img">
           <Reveal className="shape shape--arch split__img">
-            <Parallax src="/media/praia-01.webp" alt="Embaixadores RdJ reunidos na praia" />
+            <Parallax src="/media/fotos/esquenta-cafe.webp" alt="Café da manhã do Esquenta RdJ" />
           </Reveal>
           <div>
             <p className="eyebrow"><SolMark className="eyebrow__sol" />Onde queremos chegar</p>

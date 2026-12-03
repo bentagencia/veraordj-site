@@ -4,6 +4,7 @@ import Reveal from "../Reveal";
 import Parallax from "../Parallax";
 import Marquee from "../Marquee";
 import NewsletterForm from "../NewsletterForm";
+import PhotoStrip from "../PhotoStrip";
 import { SolMark, RdjMark } from "../brand/Marks";
 import { FRENTES, LINKS, PRODUTOS, TEMPORADA } from "@/content/site";
 
@@ -18,15 +19,15 @@ export function Manifesto() {
         <RevealText
           as="h2"
           className="manifesto__lead"
-          text="No Rio, o sol é só o começo. Os encontros se estendem, os planos mudam e o dia encontra sempre um jeito de continuar."
-          italic={[6, 7]}
+          text="No Rio, o sol é só o começo. Sempre foi sobre encontros, memórias e conexão."
+          italic={[11, 12, 13, 14]}
         />
         <div className="manifesto__side">
           <SolMark className="manifesto__sol spin" />
           <Reveal>
             <p className="body-l">
-              Quando a luz baixa, muda o ritmo, não a vontade de estar junto. A RdJ celebra tudo o que acontece depois:
-              novas histórias, novas conexões e a energia de uma cidade que sabe aproveitar cada momento.
+              Depois que a luz do sol aparece, o ritmo muda, mas a vontade de estar junto não. A RdJ celebra tudo isso:
+              novas histórias e a energia de uma cidade que sabe aproveitar cada momento.
             </p>
             <Link href="/nos/" className="link-arrow">
               Nossa história
@@ -45,28 +46,17 @@ export function Encontros() {
         <RevealText
           as="h2"
           className="display-serif encontros__title"
-          text="Sempre foi sobre encontros, memórias e conexão."
-          italic={[3]}
+          text="Muito além de uma estação."
+          italic={[4]}
         />
-        <div className="encontros__gallery">
-          <Reveal className="shape shape--arch" delay={0}>
-            <Parallax src="/media/folhas-ceu.webp" alt="Folhas de bananeira contra o céu azul do Rio" />
-          </Reveal>
-          <Reveal className="shape shape--circle" delay={0.08}>
-            <Parallax src="/media/praia-01.webp" alt="Amigos reunidos na areia sob o guarda-sol" />
-          </Reveal>
-          <Reveal className="shape shape--pill" delay={0.16}>
-            <Parallax src="/media/mar.webp" alt="Horizonte do mar em dia de céu limpo" />
-          </Reveal>
-          <Reveal className="shape shape--wave" delay={0.24}>
-            <Parallax src="/media/praia-02.webp" alt="Grupo rindo na praia com ingressos da temporada" />
-          </Reveal>
-        </div>
+      </div>
+      <PhotoStrip />
+      <div className="wrap">
         <div className="encontros__foot">
           <Reveal>
             <p className="body-l">
-              <em>Muito além de uma estação.</em> Desde 2022 a RdJ registra o verão carioca com captação própria:
-              a areia, a Lagoa, o pôr do sol e as pessoas que fazem cada temporada acontecer.
+              Desde 2022 a RdJ registra o verão carioca com captação própria: a areia, a Lagoa, o pôr do sol e as
+              pessoas que fazem cada temporada acontecer.
             </p>
           </Reveal>
         </div>
@@ -82,12 +72,12 @@ export function Frentes() {
         <div className="frentes__head">
           <p className="eyebrow">
             <SolMark className="eyebrow__sol" />
-            Um hub carioca
+            Hub nativo carioca
           </p>
           <RevealText
             as="h2"
             className="frentes__intro"
-            text="A festa abriu a porta. Hoje a RdJ reúne temporada, loja, wellness e marcas parceiras em torno do mesmo lifestyle."
+            text="Hoje a RdJ reúne temporada, loja, wellness e marcas parceiras em torno do mesmo lifestyle."
             start="top 80%"
             end="bottom 55%"
           />
@@ -200,7 +190,7 @@ export function LojaPreview() {
           <RevealText as="h2" className="display-serif" text="O verão fora da festa." italic={[2, 3, 4]} />
         </div>
         <Reveal className="loja-prev__aside">
-          <p className="body-l">Peças para a areia, para a cidade e para o próximo encontro. O primeiro drop chega antes do Esquenta.</p>
+          <p className="body-l">Camisas, bonés, cangas e bolsas. Peças pensadas para a areia, esportes e noite.</p>
           <Link href="/loja/" className="link-arrow">
             Ver a loja
           </Link>
@@ -273,7 +263,7 @@ export function PartnersPreview() {
           </Reveal>
         </div>
         <Reveal className="partners-prev__img shape shape--arch">
-          <Parallax src="/media/praia-02.webp" alt="Embaixadores RdJ na praia" />
+          <Parallax src="/media/fotos/esquenta-drinks.webp" alt="Drinks servidos no gramado do Esquenta RdJ" />
         </Reveal>
       </div>
     </section>
@@ -289,6 +279,12 @@ export function Comunidade() {
   return (
     <section className="comunidade section">
       <Marquee items={["Comunidade", "Embaixadores", "Aniversários", "Experiência RdJ", "Autênticos cariocas"]} />
+      <div className="wrap comunidade__head">
+        <p className="eyebrow">
+          <SolMark className="eyebrow__sol" />
+          Faça parte
+        </p>
+      </div>
       <div className="wrap comunidade__grid">
         {caminhos.map((c, i) => (
           <Reveal key={c.q} delay={i * 0.08}>
@@ -315,8 +311,8 @@ export function Fechamento() {
         <h2 className="fechamento__title">
           Do sol <em>em diante.</em>
         </h2>
-        <p className="body-l">Receba antes de todo mundo as viradas de lote, os drops da loja e as datas da próxima temporada.</p>
-        <NewsletterForm />
+        <p className="body-l">Receba antes de todo mundo as novidades, benefícios e convites exclusivos do universo RdJ.</p>
+        <NewsletterForm origem="Newsletter Home" />
       </div>
     </section>
   );

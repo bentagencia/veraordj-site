@@ -32,8 +32,6 @@ export default function Hero() {
 
       tl.to(".hero__copy", { yPercent: -40, opacity: 0, duration: 0.35 }, 0)
         .to(".hero__scroll, .hero__sign", { opacity: 0, duration: 0.15 }, 0)
-        .to(".hero__clouds--l", { xPercent: -45, yPercent: 10, scale: 1.25, opacity: 0, duration: 0.7 }, 0)
-        .to(".hero__clouds--r", { xPercent: 45, yPercent: 10, scale: 1.25, opacity: 0, duration: 0.7 }, 0)
         .to(".hero__leaves--l", { xPercent: 4, yPercent: -30, scale: 1.12, rotate: -5, duration: 1 }, 0)
         .to(".hero__leaves--r", { xPercent: -4, yPercent: -30, scale: 1.12, rotate: 5, duration: 1 }, 0)
         .fromTo(".hero__mark", { scale: 0.55, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45 }, 0.22)
@@ -51,14 +49,10 @@ export default function Hero() {
         <div className="hero__sky" />
 
         {/* eslint-disable @next/next/no-img-element */}
-        <div className="hero__clouds hero__clouds--l"><img src="/media/hero-nuvens.webp" alt="" /></div>
-        <div className="hero__clouds hero__clouds--r"><img src="/media/hero-nuvens.webp" alt="" /></div>
 
         <div className="hero__center">
           <RdjMark className="hero__mark" title="RdJ" />
-          <p className="hero__tag">
-            Temporada <em>2027</em>
-          </p>
+          <p className="hero__tag">2027</p>
         </div>
 
         <div className="hero__leaves hero__leaves--l"><img src="/media/hero-folhas.webp" alt="" /></div>
@@ -81,8 +75,9 @@ export default function Hero() {
         </p>
 
         <div className="hero__scroll" aria-hidden="true">
-          <span>Role</span>
-          <i />
+          <svg viewBox="0 0 16 56" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round">
+            <path d="M8 1v53M2 48l6 6 6-6" />
+          </svg>
         </div>
       </div>
     </section>

@@ -34,10 +34,10 @@ npm run build    # gera /out (site estático)
 
 ## Pendências de conteúdo (TODO no código)
 
-- Link oficial do evento na Zig Tickets, @ do Instagram e TikTok, número do WhatsApp comercial
+- Número do WhatsApp comercial
 - Banco de fotos da captação própria (2022 em diante) para substituir os recortes do teaser
 - SVG original da marca redonda RDJ e do grafismo do sol (Vallx). Os atuais foram vetorizados das peças
-- Arquivo licenciado da Quadrat Grotesk e da Hardcover Var (hoje: Krona One e Newsreader como substitutas)
+- Hardcover Var é Adobe Fonts: precisa de um projeto web no Adobe Fonts (kit) para entrar no site. Hoje Newsreader substitui
 - Produtos reais da Loja (nome, preço, fotos, checkout)
 - Logos e cases de partners
-- Integração dos formulários (newsletter e contato) com o CRM
+- Publicar o Apps Script da planilha e preencher NEXT_PUBLIC_FORM_ENDPOINT (ver apps-script/README.md)

@@ -2,6 +2,7 @@
 
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
+import { formToLead, sendLead } from "@/lib/submit";
 
 const ASSUNTOS = [
   { v: "embaixador", l: "Quero ser embaixador" },
@@ -12,12 +13,14 @@ const ASSUNTOS = [
   { v: "outro", l: "Outro assunto" },
 ];
 
-// TODO(integração): enviar para o CRM/planilha via webhook. Cada assunto roteia para um responsável.
-export default function ContactForm() {
+// Formulário completo, com campos que mudam por assunto. Cada envio vira uma linha na planilha.
+export default function ContactForm({ fixo }: { fixo?: string }) {
   const params = useSearchParams();
-  const inicial = ASSUNTOS.some((a) => a.v === params.get("assunto")) ? (params.get("assunto") as string) : "embaixador";
+  const q = fixo ?? params.get("assunto");
+  const inicial = ASSUNTOS.some((a) => a.v === q) ? (q as string) : "embaixador";
   const [assunto, setAssunto] = useState(inicial);
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
 
   if (sent) {
     return (
@@ -29,8 +32,22 @@ export default function ContactForm() {
   }
 
   return (
-    <form className="form" onSubmit={(e) => { e.preventDefault(); setSent(true); }}>
-      <fieldset className="form__chips">
+    <form
+      className="form"
+      onSubmit={async (e) => {
+        e.preventDefault();
+        setSending(true);
+        const lead = formToLead(e.currentTarget);
+        lead.assunto = ASSUNTOS.find((a) => a.v === assunto)?.l ?? assunto;
+        try {
+          await sendLead("Contato", lead);
+        } finally {
+          setSending(false);
+          setSent(true);
+        }
+      }}
+    >
+      <fieldset className="form__chips" hidden={!!fixo}>
         <legend className="eyebrow">Sobre o que você quer falar?</legend>
         {ASSUNTOS.map((a) => (
           <label key={a.v} className={`chip ${assunto === a.v ? "is-on" : ""}`}>
@@ -45,7 +62,7 @@ export default function ContactForm() {
         <label className="field"><span>E-mail</span><input name="email" type="email" required autoComplete="email" /></label>
       </div>
       <div className="form__row">
-        <label className="field"><span>WhatsApp</span><input name="whatsapp" type="tel" autoComplete="tel" /></label>
+        <label className="field"><span>WhatsApp</span><input name="whatsapp" type="tel" required autoComplete="tel" /></label>
         <label className="field"><span>Instagram</span><input name="instagram" placeholder="@" /></label>
       </div>
 
@@ -69,7 +86,7 @@ export default function ContactForm() {
       )}
 
       <label className="field"><span>Mensagem</span><textarea name="mensagem" rows={4} /></label>
-      <button type="submit" className="btn btn--grena">Enviar</button>
+      <button type="submit" className="btn btn--grena" disabled={sending}>{sending ? "Enviando" : "Enviar"}</button>
     </form>
   );
 }

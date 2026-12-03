@@ -26,6 +26,7 @@ export default function WellnessPage() {
         italic="começa cedo."
         intro="O Esquenta RdJ abre a temporada de dia, com movimento, cuidado e boa mesa. Uma semana antes do Verão RdJ, em 09.01."
         tone="verde"
+        image="/media/fotos/esquenta-funcional-wide.webp"
       />
       <section className="section">
         <div className="wrap">
@@ -47,7 +48,7 @@ export default function WellnessPage() {
       <section className="section section--sand">
         <div className="wrap split split--img">
           <Reveal className="shape shape--circle split__img">
-            <Parallax src="/media/folhas-ceu.webp" alt="Folhas de bananeira e céu azul" />
+            <Parallax src="/media/fotos/esquenta-yoga-pet.webp" alt="Yoga com pet para adoção no Esquenta RdJ" />
           </Reveal>
           <div>
             <h2 className="display-serif">Garanta sua <em>manhã.</em></h2>

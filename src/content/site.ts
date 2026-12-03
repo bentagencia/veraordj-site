@@ -2,22 +2,35 @@
 // Tudo que muda com frequência (datas, links de venda, produtos) fica aqui.
 
 export const LINKS = {
-  // TODO(Marco): colar o link oficial do evento na Zig Tickets
-  zig: "https://zig.tickets/",
-  // TODO(Marco): confirmar @ oficial
-  instagram: "https://www.instagram.com/",
-  tiktok: "https://www.tiktok.com/",
-  // TODO(Marco): número do WhatsApp comercial no formato 55DDDNUMERO
-  whatsapp: "https://wa.me/",
+  zig: "https://zig.tickets/evento/rdj?cupom=RDJ",
+  instagram: "https://www.instagram.com/verao.rdj/",
+  tiktok: "https://www.tiktok.com/@veraordj",
+  // TODO(Marco): número do WhatsApp comercial no formato https://wa.me/55DDDNUMERO
+  whatsapp: "",
   bent: "https://www.instagram.com/",
   email: "contato@veraordj.com",
 };
+
+// Endereço do Apps Script publicado na planilha "Formulário Site RDJ Oficial 2027".
+// Passo a passo em apps-script/README.md. Vazio = formulário só confirma na tela.
+export const FORM_ENDPOINT = process.env.NEXT_PUBLIC_FORM_ENDPOINT ?? "";
+
+// Fotos aprovadas (Esquenta RdJ, G2 Films) para a tira rolante da Home
+export const FOTOS = [
+  { src: "/media/fotos/esquenta-funcional.webp", alt: "Aula de funcional no Esquenta RdJ" },
+  { src: "/media/fotos/esquenta-brinde.webp", alt: "Brinde no bar do Esquenta RdJ" },
+  { src: "/media/fotos/esquenta-yoga-pet.webp", alt: "Yoga com pet para adoção" },
+  { src: "/media/fotos/esquenta-cold-brew.webp", alt: "Brinde de cold brew ao sol" },
+  { src: "/media/fotos/esquenta-cafe.webp", alt: "Café da manhã com frutas" },
+  { src: "/media/fotos/esquenta-selfie.webp", alt: "Selfie na manhã wellness" },
+  { src: "/media/fotos/esquenta-drinks.webp", alt: "Drinks servidos no gramado" },
+  { src: "/media/fotos/esquenta-pet.webp", alt: "Pets para adoção no Esquenta RdJ" },
+];
 
 export const NAV = [
   { label: "Nós", href: "/nos/" },
   { label: "Loja RdJ", href: "/loja/" },
   { label: "Wellness", href: "/wellness/" },
-  { label: "Passaportes & Tickets", href: "/passaportes/" },
   { label: "Partners", href: "/partners/" },
   { label: "Contato", href: "/contato/" },
 ];
@@ -52,14 +65,14 @@ export const FRENTES = [
     nome: "Temporada",
     href: "/passaportes/",
     texto:
-      "Esquenta, Verão RdJ e Fora de Época. Três encontros que atravessam o ano com o Rio como cenário.",
+      "Esquenta & Verão RdJ ao longo do ano de 2027.",
   },
   {
     n: "02",
     nome: "Loja",
     href: "/loja/",
     texto:
-      "Camisas, cangas, bonés, bolsas e garrafas. Peças pensadas para a areia, para a cidade e para o próximo encontro.",
+      "Camisas, bonés, cangas e bolsas. Peças pensadas para a areia, esportes e noite.",
   },
   {
     n: "03",
@@ -83,5 +96,4 @@ export const PRODUTOS = [
   { nome: "Canga Sol", categoria: "Praia", cor: "verde" },
   { nome: "Boné RdJ", categoria: "Acessórios", cor: "grena" },
   { nome: "Bolsa de praia", categoria: "Acessórios", cor: "amarelo" },
-  { nome: "Garrafa RdJ", categoria: "Wellness", cor: "creme" },
 ];
